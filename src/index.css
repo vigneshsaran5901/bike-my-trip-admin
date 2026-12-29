@@ -1,0 +1,185 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-obsidian: #0b0b0b;
+  --color-charcoal: #111111;
+  --color-surface: #181818;
+  --color-surface-elevated: #202020;
+  --color-hairline: #2e2e2e;
+  --color-editorial: #f4f3ef;
+  --color-editorial-muted: #e6e4dd;
+  --color-lime-accent: #d1ff00;
+  --color-lime-hover: #bde800;
+
+  --font-display: "Barlow Condensed", "Impact", sans-serif;
+  --font-sans: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  --bmt-bg: #f4f3ef;
+  --bmt-bg-subtle: #ebe9e2;
+  --bmt-card: #ffffff;
+  --bmt-card-hover: #f9f8f4;
+  --bmt-border: #d4d1c7;
+  --bmt-border-subtle: #e5e2d9;
+  --bmt-text: #111111;
+  --bmt-text-muted: #5c5c56;
+  --bmt-accent: #111111;
+  --bmt-accent-text: #d1ff00;
+  --bmt-lime-badge: #111111;
+  --bmt-lime-badge-text: #d1ff00;
+  --bmt-input-bg: #f8f7f3;
+  --bmt-chart-grid: rgba(17, 17, 17, 0.08);
+  --bmt-chart-bar: #111111;
+  --bmt-chart-bar-secondary: #84a300;
+}
+
+.dark {
+  --bmt-bg: #0b0b0b;
+  --bmt-bg-subtle: #111111;
+  --bmt-card: #151515;
+  --bmt-card-hover: #1c1c1c;
+  --bmt-border: #2a2a2a;
+  --bmt-border-subtle: #1f1f1f;
+  --bmt-text: #f4f3ef;
+  --bmt-text-muted: #92928c;
+  --bmt-accent: #d1ff00;
+  --bmt-accent-text: #0b0b0b;
+  --bmt-lime-badge: #d1ff00;
+  --bmt-lime-badge-text: #0b0b0b;
+  --bmt-input-bg: #0f0f0f;
+  --bmt-chart-grid: rgba(255, 255, 255, 0.06);
+  --bmt-chart-bar: #d1ff00;
+  --bmt-chart-bar-secondary: #52524e;
+}
+
+@layer base {
+  html {
+    background-color: var(--bmt-bg);
+    color: var(--bmt-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--bmt-bg);
+    color: var(--bmt-text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #d1ff00;
+    color: #0b0b0b;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-label {
+  font-family: var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.bmt-panel {
+  background-color: var(--bmt-card);
+  border: 1px solid var(--bmt-border);
+}
+
+.bmt-input {
+  background-color: var(--bmt-input-bg);
+  border: 1px solid var(--bmt-border);
+  color: var(--bmt-text);
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.bmt-input::placeholder {
+  color: var(--bmt-text-muted);
+  opacity: 0.65;
+}
+
+.bmt-input:focus {
+  outline: none;
+  border-color: var(--bmt-accent);
+  box-shadow: 0 0 0 1px var(--bmt-accent);
+}
+
+.bmt-btn-primary {
+  background-color: var(--bmt-accent);
+  color: var(--bmt-accent-text);
+  font-weight: 600;
+  transition: filter 150ms ease, transform 100ms ease, opacity 150ms ease;
+}
+
+.bmt-btn-primary:hover:not(:disabled) {
+  filter: brightness(0.92);
+}
+
+.bmt-btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.bmt-btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.bmt-btn-secondary {
+  background-color: transparent;
+  color: var(--bmt-text);
+  border: 1px solid var(--bmt-border);
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.bmt-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bmt-card-hover);
+  border-color: var(--bmt-text-muted);
+}
+
+.bmt-btn-secondary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.grid-hairline {
+  background-image:
+    linear-gradient(to right, var(--bmt-chart-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bmt-chart-grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bmt-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bmt-border);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #d1ff00;
+}
+
+/* Subtle diagonal hatching for closed states */
+.hatch-subtle {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 8px,
+    rgba(128, 128, 128, 0.06) 8px,
+    rgba(128, 128, 128, 0.06) 16px
+  );
+}
